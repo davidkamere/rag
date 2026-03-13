@@ -69,7 +69,6 @@ _word_re = re.compile(r"[A-Za-z0-9']+")
 def _tokenize(text: str) -> list[str]:
     return [t.lower() for t in _word_re.findall(text)]
 
-
 def _load_kb_documents() -> list[Document]:
     folders = glob.glob(str(Path(KNOWLEDGE_BASE) / "*"))
     documents: list[Document] = []
@@ -86,7 +85,7 @@ def _load_kb_documents() -> list[Document]:
 
 
 def _split_documents(documents: list[Document]) -> list[Document]:
-    splitter = MarkdownTextSplitter(chunk_size=1000, chunk_overlap=200)
+    splitter = MarkdownTextSplitter(chunk_size=900, chunk_overlap=200)
     return splitter.split_documents(documents)
 
 
